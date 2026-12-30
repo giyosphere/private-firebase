@@ -284,3 +284,22 @@ body {
         width: 230px;
     }
 }
+
+/* FIREBASE HINT */
+
+.firebase-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hint-text {
+    font-size: 11px;
+    color: var(--secondary);
+    font-style: italic;
+    white-space: nowrap;
+}
+
+.firebase-logo {
+    flex-shrink: 0;
+}
