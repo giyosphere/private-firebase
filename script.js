@@ -85,3 +85,24 @@ googleSignInBtn.addEventListener("click", async () => {
     }
 });
 
+// Firebase Tooltip - Mobile Tap Support
+
+const firebaseTooltip = document.querySelector(".firebase-tooltip");
+const firebaseLogo = document.querySelector(".firebase-logo");
+const tooltipClose = document.getElementById("tooltipClose");
+
+firebaseLogo.addEventListener("click", () => {
+    firebaseTooltip.classList.toggle("active");
+});
+
+tooltipClose.addEventListener("click", (event) => {
+    event.stopPropagation();
+    firebaseTooltip.classList.remove("active");
+});
+
+// Close when tapping outside
+document.addEventListener("click", (event) => {
+    if (!firebaseTooltip.contains(event.target)) {
+        firebaseTooltip.classList.remove("active");
+    }
+});
