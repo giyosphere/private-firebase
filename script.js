@@ -75,14 +75,16 @@ googleSignInBtn.addEventListener("click", async () => {
         letterPage.hidden = false;
 
     } catch (error) {
-        console.error("Google Sign-In Error:", error);
+    console.error("Firebase Error Code:", error.code);
+    console.error("Firebase Error Message:", error.message);
+    console.error("Full Error:", error);
 
-        errorMessage.textContent =
-            "Unable to sign in or load the letter. Please try again.";
+    errorMessage.textContent =
+        `Error: ${error.code || error.message}`;
 
-        googleSignInBtn.disabled = false;
-        googleSignInBtn.textContent = "Continue with Google";
-    }
+    googleSignInBtn.disabled = false;
+    googleSignInBtn.textContent = "Continue with Google";
+}
 });
 
 // Firebase Tooltip - Mobile Tap Support
