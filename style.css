@@ -1,0 +1,360 @@
+
+:root {
+    --background: #F5F7FA;
+    --surface: #FFFFFF;
+    --primary: #FF9100;
+    --primary-hover: #F57C00;
+    --text: #202124;
+    --secondary: #70757A;
+    --border: #DADCE0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* COMMON */
+
+[hidden] {
+    display: none !important;
+}
+
+/* LOGIN PAGE */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 45px 35px;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(60, 64, 67, 0.08);
+}
+
+/* GOOGLE SIGN-IN BUTTON */
+
+#googleSignInBtn {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#googleSignInBtn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+#googleSignInBtn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+#errorMessage {
+    color: #D93025;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+/* LETTER PAGE */
+
+.letter-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 55px 24px;
+    animation: fadeIn 0.5s ease;
+}
+
+.letter-card {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 45px;
+    box-shadow: 0 3px 12px rgba(60, 64, 67, 0.06);
+}
+
+.letter-card h1 {
+    text-align: center;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.letter-divider {
+    width: 55px;
+    height: 3px;
+    background: var(--primary);
+    margin: 28px auto 35px;
+    border-radius: 5px;
+}
+
+.letter-content {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #3C4043;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FIREBASE HOVER INFO */
+
+.creator-info {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.firebase-tooltip {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+}
+
+.firebase-logo {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.firebase-logo:hover {
+    transform: scale(1.12);
+}
+
+.firebase-logo svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+/* TOOLTIP CARD */
+
+.tooltip-content {
+    position: absolute;
+    right: 0;
+    bottom: 45px;
+    width: 250px;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+
+    transition: 0.25s ease;
+    z-index: 100;
+    text-align: left;
+}
+
+.firebase-tooltip:hover .tooltip-content,
+.firebase-tooltip:focus-within .tooltip-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.tooltip-content h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.tooltip-content p {
+    color: var(--secondary);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.tooltip-content strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.tooltip-content span {
+    display: block;
+    color: var(--secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.tooltip-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 13px 0;
+}
+
+.tooltip-content small {
+    color: #F57C00;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .login-card {
+        padding: 35px 22px;
+    }
+
+    .letter-container {
+        padding: 25px 14px;
+    }
+
+    .letter-card {
+        padding: 30px 22px;
+    }
+
+    .letter-card h1 {
+        font-size: 23px;
+    }
+
+    .letter-content {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+
+    .tooltip-content {
+        width: 230px;
+    }
+}
+
+/* FIREBASE HOVER INFO */
+
+.creator-info {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.firebase-tooltip {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+}
+
+.firebase-logo {
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    padding: 3px;
+}
+
+.firebase-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* HOVER MESSAGE CARD */
+
+.tooltip-content {
+    position: absolute;
+    right: 0;
+    bottom: 38px;
+    width: 250px;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: 0.25s ease;
+    z-index: 100;
+    text-align: left;
+}
+
+.firebase-tooltip:hover .tooltip-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.tooltip-content h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.tooltip-content p {
+    color: var(--secondary);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.tooltip-content strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.tooltip-content span {
+    display: block;
+    color: var(--secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.tooltip-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 13px 0;
+}
+
+.tooltip-content small {
+    color: var(--primary-hover);
+    font-size: 11px;
+    font-weight: 600;
+}

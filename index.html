@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>gionii</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- GOOGLE SIGN-IN PAGE -->
+    <main class="login-container" id="loginPage">
+
+        <section class="login-card">
+
+            <button type="button" id="googleSignInBtn">
+                Continue with Google
+            </button>
+
+            <p id="errorMessage" role="alert"></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- MAIN LETTER PAGE -->
+    <main class="letter-container" id="letterPage" hidden>
+
+        <article class="letter-card">
+
+            <h1 id="letterTitle">
+                A Letter For You
+            </h1>
+
+            <div class="letter-divider"></div>
+
+            <div class="letter-content" id="letterContent">
+                <!-- Letter content loads from Firestore -->
+            </div>
+
+            <!-- FIREBASE CREATOR INFO -->
+           <!-- Creator Info Button -->
+<!-- Firebase Hover Info -->
+<div class="creator-info">
+    <div class="firebase-tooltip">
+
+        <div class="firebase-logo">
+            <img
+                src="https://firebase.google.com/downloads/brand-guidelines/PNG/logo-logomark.png"
+                alt="Firebase Logo"
+            >
+        </div>
+
+        <div class="tooltip-content">
+            <h3>About This Letter</h3>
+            <p>A personal letter created and set up by</p>
+            <strong>Gio Dalaoyan</strong>
+            <span>Software Developer</span>
+            <span>iOS & Android App Engineer</span>
+            <div class="tooltip-divider"></div>
+            <small>Powered by Firebase</small>
+        </div>
+
+    </div>
+</div>
+
+<!-- Creator Info Modal -->
+<div class="info-modal" id="infoModal" hidden>
+    <div class="modal-content">
+        <button
+            type="button"
+            id="closeModal"
+            class="close-modal"
+            aria-label="Close"
+        >&times;</button>
+
+        <h3>About This Letter</h3>
+        <p>A personal letter created and set up by</p>
+
+        <strong>Gio Dalaoyan</strong>
+        <span>Software Developer</span>
+        <span>iOS & Android App Engineer</span>
+
+        <div class="modal-divider"></div>
+
+        <small>Powered by Firebase</small>
+    </div>
+</div>
+
+        </article>
+
+    </main>
+
+
+    <!-- FIREBASE SCRIPT -->
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
