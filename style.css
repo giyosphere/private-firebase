@@ -155,134 +155,6 @@ body {
 }
 
 .firebase-logo {
-    width: 22px;
-    height: 22px;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-    flex-shrink: 0;
-}
-
-.firebase-logo:hover {
-    transform: scale(1.12);
-}
-
-.firebase-logo svg {
-    display: block;
-    width: 22px;
-    height: 22px;
-}
-
-/* TOOLTIP CARD */
-
-.tooltip-content {
-    position: absolute;
-    right: 0;
-    bottom: 45px;
-    width: 250px;
-    padding: 20px;
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(8px);
-
-    transition: 0.25s ease;
-    z-index: 100;
-    text-align: left;
-}
-
-.firebase-tooltip:hover .tooltip-content,
-.firebase-tooltip:focus-within .tooltip-content {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.tooltip-content h3 {
-    font-size: 16px;
-    margin-bottom: 12px;
-}
-
-.tooltip-content p {
-    color: var(--secondary);
-    font-size: 12px;
-    line-height: 1.6;
-    margin-bottom: 10px;
-}
-
-.tooltip-content strong {
-    display: block;
-    font-size: 15px;
-    margin-bottom: 6px;
-}
-
-.tooltip-content span {
-    display: block;
-    color: var(--secondary);
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.tooltip-divider {
-    height: 1px;
-    background: var(--border);
-    margin: 13px 0;
-}
-
-.tooltip-content small {
-    color: #F57C00;
-    font-size: 11px;
-    font-weight: 600;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 600px) {
-
-    .login-card {
-        padding: 35px 22px;
-    }
-
-    .letter-container {
-        padding: 25px 14px;
-    }
-
-    .letter-card {
-        padding: 30px 22px;
-    }
-
-    .letter-card h1 {
-        font-size: 23px;
-    }
-
-    .letter-content {
-        font-size: 15px;
-        line-height: 1.85;
-    }
-
-    .tooltip-content {
-        width: 230px;
-    }
-}
-
-/* FIREBASE HOVER INFO */
-
-.creator-info {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 25px;
-}
-
-.firebase-tooltip {
-    position: relative;
-    display: inline-flex;
-    justify-content: center;
-}
-
-.firebase-logo {
     width: 28px;
     height: 28px;
     cursor: pointer;
@@ -296,7 +168,7 @@ body {
     object-fit: contain;
 }
 
-/* HOVER MESSAGE CARD */
+/* TOOLTIP CARD */
 
 .tooltip-content {
     position: absolute;
@@ -316,10 +188,35 @@ body {
     text-align: left;
 }
 
-.firebase-tooltip:hover .tooltip-content {
+/* DESKTOP HOVER */
+
+@media (hover: hover) and (pointer: fine) {
+    .firebase-tooltip:hover .tooltip-content {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE TAP */
+
+.firebase-tooltip.active .tooltip-content {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
+}
+
+/* CLOSE BUTTON */
+
+.tooltip-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: var(--secondary);
+    font-size: 23px;
+    cursor: pointer;
 }
 
 .tooltip-content h3 {
@@ -357,4 +254,33 @@ body {
     color: var(--primary-hover);
     font-size: 11px;
     font-weight: 600;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .login-card {
+        padding: 35px 22px;
+    }
+
+    .letter-container {
+        padding: 25px 14px;
+    }
+
+    .letter-card {
+        padding: 30px 22px;
+    }
+
+    .letter-card h1 {
+        font-size: 23px;
+    }
+
+    .letter-content {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+
+    .tooltip-content {
+        width: 230px;
+    }
 }
